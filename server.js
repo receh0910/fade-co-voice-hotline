@@ -50,7 +50,7 @@ function createServer(env = process.env) {
     res.type('text/xml').send(
       `<?xml version="1.0" encoding="UTF-8"?>\n<Response><Connect action="${xmlEscape(base)}/connect_action">` +
       `<ConversationRelay url="${xmlEscape(wsUrl)}" welcomeGreeting="${xmlEscape(GREETING)}" ` +
-      `ttsProvider="Google" voice="en-US-Standard-C" transcriptionProvider="Google" language="en-US" interruptible="true"/>` +
+      `ttsProvider="ElevenLabs" voice="UgBBYS2sOqTuMpoF3BR0-v4" transcriptionProvider="Deepgram" language="en-US" interruptible="true"/>` +
       `</Connect></Response>`);
   });
   app.post('/connect_action', guardWebhook, (req, res) =>
