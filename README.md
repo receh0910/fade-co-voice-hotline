@@ -70,7 +70,7 @@ tested for free. Copy `.env.example` to `.env` for live use; never commit secret
    (Voice → Settings → Privacy & Security) to enable Conversation Relay.
 3. Point the phone number's voice webhook at `https://<host>/twiml`.
 
-See `docs/ARCHITECTURE.md`, `docs/DEMO-SCRIPT.md` and `PLAN.md`.
+See `docs/ARCHITECTURE.md` and `docs/DEMO-SCRIPT.md`.
 
 ## License
 
