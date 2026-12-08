@@ -51,7 +51,12 @@ function parseDate(text, now) {
   return null;
 }
 function parseTime(text) {
-  const s = text.toLowerCase();
+  let s = text.toLowerCase();
+  // Spoken times: "three in the afternoon", "three thirty", "two thirty works".
+  s = s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(thirty|fifteen|forty[ -]?five)\b/g,
+    (_, h, m) => `${{one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12}[h]}:${m.startsWith('thirty')?'30':m.startsWith('fifteen')?'15':'45'}`);
+  s = s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(in the afternoon|in the morning|pm|am|o'clock)\b/g,
+    (_, h, p) => `${{one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12}[h]} ${p.includes('afternoon')||p==='pm'?'pm':'am'}`);
   let m = s.match(/\b(\d{1,2})[:.](\d{2})\s*(am|pm)?\b/);
   if (m) {
     let h = +m[1]; const min = +m[2];
