@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  },
+  "description": "Fade & Co. — AI voice receptionist for a barbershop, built on Twilio Conversation Relay. Callers book, reschedule and cancel appointments entirely by voice.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "main": "server.js",
+  "name": "fade-co-voice-hotline",
+  "scripts": {
+    "sim": "node test/text-sim.js",
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "type": "commonjs",
+  "version": "0.1.0"
+}
